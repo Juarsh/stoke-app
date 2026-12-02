@@ -106,8 +106,8 @@ const config: ExpoConfig = {
   experiments: { typedRoutes: true },
   extra: {
     brand,
-    // Dev-only: lets a signed-in Expo Go open the dev server (signed manifest). Empty in release builds.
-    ...(env.EAS_PROJECT_ID ? { eas: { projectId: env.EAS_PROJECT_ID } } : {}),
+    // EAS project (signed Expo Go + cloud builds). EAS_PROJECT_ID overrides the linked project.
+    eas: { projectId: env.EAS_PROJECT_ID || 'be75333e-46d4-4d8b-a4be-ea39bcd21402' },
     apiUrl,
     googleAndroidClientId: GOOGLE.android,
     googleWebClientId: GOOGLE.web,
